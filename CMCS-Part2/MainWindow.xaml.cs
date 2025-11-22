@@ -21,24 +21,21 @@ namespace CMCS_Part2
     /// </summary>
     public partial class MainWindow : Window
     {
-        private ClaimRepository _repo;
-
         public MainWindow()
         {
             InitializeComponent();
-            _repo = new ClaimRepository();
         }
 
         private void LecturerButton_Click(object sender, RoutedEventArgs e)
         {
-            LecturerView lecturerView = new LecturerView(_repo);
+            LecturerView lecturerView = new LecturerView(ClaimRepository.Instance);
             lecturerView.Show();
             this.Close();
         }
 
         private void ManagerButton_Click(object sender, RoutedEventArgs e)
         {
-            ManagerView managerView = new ManagerView(_repo);
+            ManagerView managerView = new ManagerView(ClaimRepository.Instance);
             managerView.Show();
             this.Close();
         }
