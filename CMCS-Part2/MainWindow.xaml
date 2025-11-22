@@ -5,8 +5,13 @@
         xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
         xmlns:local="clr-namespace:CMCS_Part2"
         mc:Ignorable="d"
-        Title="MainWindow" Height="450" Width="800">
+        Title="Welcome" Height="400" Width="500" WindowStartupLocation="CenterScreen">
     <Grid>
-        
+        <StackPanel HorizontalAlignment="Center" VerticalAlignment="Center">
+            <TextBlock Text="Welcome" FontSize="32" FontWeight="Bold" HorizontalAlignment="Center" Margin="0,0,0,10"/>
+            <TextBlock Text="Select your role" FontSize="18" HorizontalAlignment="Center" Margin="0,0,0,30"/>
+            <Button x:Name="LecturerButton" Content="Lecturer" Width="200" Height="50" Margin="0,0,0,15" FontSize="16" Click="LecturerButton_Click"/>
+            <Button x:Name="ManagerButton" Content="Manager" Width="200" Height="50" FontSize="16" Click="ManagerButton_Click"/>
+        </StackPanel>
     </Grid>
 </Window>

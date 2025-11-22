@@ -12,6 +12,7 @@ using System.Windows.Media;
 using System.Windows.Media.Imaging;
 using System.Windows.Navigation;
 using System.Windows.Shapes;
+using CMCS_Part2.Models;
 
 namespace CMCS_Part2
 {
@@ -24,18 +25,19 @@ namespace CMCS_Part2
         {
             InitializeComponent();
         }
-    }
-    public partial class App : Application
-    {
-        protected override void OnStartup(StartupEventArgs e)
+
+        private void LecturerButton_Click(object sender, RoutedEventArgs e)
         {
-            base.OnStartup(e);
-            var repo = new CMCS_Part2.Models.ClaimRepository();
-            // For testing open LecturerView
-            new LecturerView(repo).Show();
-            // Also allow ManagerView to be opened manually if you want:
-            // new ManagerView(repo).Show();
+            LecturerView lecturerView = new LecturerView(ClaimRepository.Instance);
+            lecturerView.Show();
+            this.Close();
         }
 
+        private void ManagerButton_Click(object sender, RoutedEventArgs e)
+        {
+            ManagerView managerView = new ManagerView(ClaimRepository.Instance);
+            managerView.Show();
+            this.Close();
+        }
     }
 }

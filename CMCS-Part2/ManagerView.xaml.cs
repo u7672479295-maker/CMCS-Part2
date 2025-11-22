@@ -59,5 +59,12 @@ namespace CMCS_Part2
         }
 
         private void Refresh_Click(object sender, RoutedEventArgs e) => RefreshGrid();
+
+        private void BackButton_Click(object sender, RoutedEventArgs e)
+        {
+            MainWindow mainWindow = new MainWindow();
+            mainWindow.Show();
+            this.Close();
+        }
     }
 }

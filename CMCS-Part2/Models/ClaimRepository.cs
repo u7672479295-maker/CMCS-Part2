@@ -9,7 +9,29 @@ namespace CMCS_Part2.Models
 {
     public class ClaimRepository
     {
+        private static ClaimRepository _instance;
+        private static readonly object _lock = new object();
         private readonly List<Claim> _claims = new();
+
+        private ClaimRepository() { }
+
+        public static ClaimRepository Instance
+        {
+            get
+            {
+                if (_instance == null)
+                {
+                    lock (_lock)
+                    {
+                        if (_instance == null)
+                        {
+                            _instance = new ClaimRepository();
+                        }
+                    }
+                }
+                return _instance;
+            }
+        }
 
         public void AddClaim(Claim claim) => _claims.Add(claim);
 
