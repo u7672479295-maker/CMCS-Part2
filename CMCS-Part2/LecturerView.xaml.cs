@@ -94,5 +94,12 @@ namespace CMCS_Part2
             var all = _repo.GetAll();
             SummaryText.Text = $"Total claims: {all.Count()}\nPending: {all.Count(c => c.Status == \"Pending\")}\nApproved: {all.Count(c => c.Status == \"Approved\")}";
         }
+
+        private void BackButton_Click(object sender, RoutedEventArgs e)
+        {
+            MainWindow mainWindow = new MainWindow();
+            mainWindow.Show();
+            this.Close();
+        }
     }
 }
